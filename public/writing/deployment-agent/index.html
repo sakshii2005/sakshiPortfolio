@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Building a deployment agent at Microsoft | Sakshi</title>
+<meta name="description" content="Comparing Azure AI Foundry and Copilot Studio taught me to start with the work an agent has to do.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&amp;family=DM+Sans:wght@400;500;600&amp;family=Space+Mono&amp;display=swap">
+<link rel="stylesheet" href="../article.css">
+</head><body>
+<header><nav><a class="brand" href="/" aria-label="Sakshi’s portfolio">S.</a><a href="/#notes">← All writing</a></nav>
+<div class="cover"><small>02 &nbsp; / &nbsp; Engineering · Azure Networking</small>
+<h1>Building a deployment agent at Microsoft</h1><p>Comparing Azure AI Foundry and Copilot Studio taught me to start with the work an agent has to do.</p></div></header>
+<main><article><h2>Start with a request in Teams</h2>
+<p>During my software engineering internship on Microsoft’s Azure Networking team, I worked on an AI agent for deployment tasks. A short request like “Is this deployment ready?” sounds straightforward until you try to write down what a useful answer needs.</p>
+<p>Which deployment does the person mean? What evidence is available? Are they asking for a status update or permission to proceed? Those questions helped me separate the conversation from the tools behind it.</p>
+<h2>Why I compared three approaches</h2>
+<p>I explored a hosted agent, Copilot Studio and a self-hosted approach using the Foundry SDK and Bot Framework. I compared them against the same needs, including the Teams experience, compatibility with deployment tools and how much custom logic I would need to maintain.</p>
+<p>Copilot Studio gave me a way to think through the flow from a user’s message to an action. Working with Foundry and Python pushed me to define the details of each tool. What inputs does it accept? What can it return? How should the agent respond when a required value is missing?</p>
+<h2>A failed integration is a design test</h2>
+<p>One integration didn’t work as expected. I used the Azure DevOps REST API as a fallback. That experience made the difference between “the check failed” and “I couldn’t run the check” very concrete for me. The first tells a user something about the deployment. The second tells them something about the agent.</p>
+<p>I also worked with human approval steps. For a consequential action, I want the user to see the proposed change and its target before deciding whether to proceed.</p>
+<h2>What I’d carry into another build</h2>
+<p>I’d test three cases early. Give the agent an ambiguous request, make one tool unavailable, and have the user decline an action. Watching how it handles those cases tells me where the workflow still needs work.</p>
+<i>Written by Sakshi</i></article>
+<footer><a href="/writing/microsoft-internship/"><small>Read next →</small>My path to a Microsoft internship</a><a href="/#notes">← All writing</a></footer></main>
+</body></html>
