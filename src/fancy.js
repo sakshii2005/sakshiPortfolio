@@ -15,14 +15,7 @@ export default function fancy() {
 
   // big scroll-driven type, inspired by smooth-scroll showcase sites
   const hero = document.querySelector('#home section');
-  const about = document.querySelector('#about');
   const work = document.querySelector('#work');
-
-  const marquee = document.createElement('div');
-  marquee.className = 'marquee';
-  marquee.setAttribute('aria-hidden', 'true');
-  marquee.innerHTML = `<p>${'Curious by nature ✦ Engineer by choice ✦ '.repeat(4)}</p>`;
-  about.before(marquee);
 
   const statement = document.createElement('div');
   statement.className = 'statement';
@@ -41,8 +34,6 @@ export default function fancy() {
     hero.firstElementChild.style.transform = `translateY(${p * -60}px) scale(${1 - p * 0.12})`;
     hero.firstElementChild.style.opacity = 1 - p * 0.8;
     hero.lastElementChild.style.transform = `translateY(${p * -160}px)`;
-
-    marquee.firstElementChild.style.transform = `translateX(${(marquee.getBoundingClientRect().top - vh) * 0.6}px)`;
 
     const top = statement.getBoundingClientRect().top;
     const lit = ((vh * 0.85 - top) / (vh * 0.6)) * words.length;
